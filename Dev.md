@@ -60,7 +60,7 @@ launch.json:
 - You'll also need to [setup the Pi for 1-wire](https://pinout.xyz/pinout/1_wire)
 - And setup the [hardware pwm library](https://github.com/Pioreactor/rpi_hardware_pwm)
 - Once that is all done, reboot.
-- Now init the database.  Need to first workaround an issue.  Open up vscode and remote connect to the Pi.  Open app/__init__.py and look for the following section of code:
+- Now init the database.  But first, need to workaround an issue.  Open up vscode and remote connect to the Pi.  Open app/__init__.py and look for the following section of code:
 ```
     # Restart automations if they were going when last shut down
     with app.app_context():
