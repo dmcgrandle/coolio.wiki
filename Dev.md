@@ -54,3 +54,28 @@ launch.json:
     }
   ]
 ```
+
+- Then set up a virtual environment `python -m venv venv`, and activate it `. venv/bin/activate`
+- Then install all the requirements: `pip install -r requirements.txt`
+- You'll also need to [setup the Pi for 1-wire](https://pinout.xyz/pinout/1_wire)
+- And setup the [hardware pwm library](https://github.com/Pioreactor/rpi_hardware_pwm)
+- Once that is all done, reboot.
+- Now init the database.  Need to first workaround an issue.  Open up vscode and remote connect to the Pi.  Open app/__init__.py and look for the following section of code:
+```
+    # Restart automations if they were going when last shut down
+    with app.app_context():
+        from .models import Automation
+        for auto in Automation.query.all():
+            if auto.enabled:
+                auto.start_automation()
+```
+- Need to comment these lines out, so we can init the db, otherwise they'll cause an error for the initial init.
+- Now good to run `flask db init` in the coolio directory
+- set up a migration with `flask db migrate -m 'init'`
+- and upgrade with `flask db upgrade`.  This gives a blank database ready to accept data.
+- Now uncomment out the lines above.
+- Run and debug flask using the Python: Debug Flask configuration.
+
+***
+
+You should now have a running dev server running Coolio.  Hit it with a web browser and set up some Temperature Sensors, Fans and Automations.
